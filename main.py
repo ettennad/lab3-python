@@ -23,7 +23,7 @@ def decode_message_blue(image_path, keys_path):
     for x, y in coords:
         r, g, b = pixels[x, y]
         message_bytes.append(b)
-        if b == ord('\n') or b == 0:
+        if b == ord('\n'):
             break
 
     return bytes(message_bytes).decode('utf-8')
@@ -46,7 +46,7 @@ def decode_message_rb(image_path, keys_path):
         for bit in bits[i:i+8]:
             byte_val = (byte_val << 1) | bit
         message_bytes.append(byte_val)
-        if byte_val == ord('\n') or byte_val == 0:
+        if byte_val == ord('\n'):
             break
 
     return bytes(message_bytes).decode('utf-8')
